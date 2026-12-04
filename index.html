@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>try{if(localStorage.getItem('sb')==='c')document.documentElement.dataset.sb='c'}catch(e){}
 document.documentElement.classList.add('loading')</script>
-<title>LnyVFX</title>
+<title>LnyVFX – VFX &amp; 3D Editor for Rocket League</title>
 <link rel="icon" href="/favicon.png" type="image/png" sizes="512x512">
 <link rel="apple-touch-icon" href="/favicon.png">
 <meta name="description" content="Portfolio of Lny: VFX & 3D editor specialized in Rocket League.">
@@ -390,8 +390,8 @@ html.loading{overflow:hidden}
 <!-- Écran de chargement : logo L qui se remplit, puis le site apparaît -->
 <div id="loader" role="status" aria-label="Loading">
   <div class="ld-logo" aria-hidden="true">
-    <img class="ld-empty" src="favicon.png" alt="">
-    <img class="ld-full" src="favicon.png" alt="">
+    <img class="ld-empty" src="favicon.png" alt="LnyVFX logo">
+    <img class="ld-full" src="favicon.png" alt="LnyVFX logo loading">
   </div>
 </div>
 <aside class="sidebar" id="sidebar" aria-label="Main navigation">
@@ -640,7 +640,7 @@ const teamOf = key => (typeof teams !== 'undefined' && (teams[key] || teams[Stri
 function ytPlayer(id, title) {
   const btn = document.createElement('button');
   btn.className = 'yt'; btn.setAttribute('aria-label', 'Play ' + title);
-  btn.innerHTML = `<img alt=""><span class="play"></span>`;
+  btn.innerHTML = `<img alt="${esc('Thumbnail of ' + title)}"><span class="play"></span>`;
   setThumb(btn.querySelector('img'), id);
   btn.addEventListener('click', () => {
     if (isFile) { window.open(`https://youtu.be/${id}`, '_blank', 'noopener'); return; }
@@ -1231,7 +1231,7 @@ function afterIntro(fn) { introDone ? fn() : introWaiters.push(fn); }
 /* ---------- Routeur (#/projects, #/breakdowns, #/project/ID ...) ---------- */
 const views = {};
 document.querySelectorAll('.view').forEach(v => views[v.dataset.view] = v);
-const TITLES = {projects:'LnyVFX', breakdowns:'Breakdowns – LnyVFX', teams:'My teams – LnyVFX', shop:'Shop – LnyVFX', '3d':'3D – LnyVFX', ingame:'In game – LnyVFX'};
+const TITLES = {projects:'LnyVFX – VFX & 3D Editor for Rocket League', breakdowns:'Breakdowns – LnyVFX', teams:'My teams – LnyVFX', shop:'Shop – LnyVFX', '3d':'3D – LnyVFX', ingame:'In game – LnyVFX'};
 let lastView = null;
 function route(first) {
   const h = location.hash.replace(/^#\/?/, '').split('/');

@@ -346,6 +346,32 @@ kbd{font:600 12px var(--mono);padding:4px 9px;border-radius:5px;background:#1d1d
 @media(max-width:1000px){.b2-top,.b2-grid,.cmds{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:860px){.tool{grid-template-columns:1fr}.cmd{margin-left:0}.steps li .cmd{max-width:100%}.steps li .cmd code{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
 
+/* ---------- Bouton MY PLUGIN LAB (toutes les pages) ---------- */
+.lab-btn{position:fixed;top:22px;right:clamp(16px,2.4vw,32px);z-index:40;display:inline-flex;align-items:center;gap:10px;height:42px;padding:0 20px;border-radius:8px;background:#fff;color:#050505;font:700 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;box-shadow:0 0 0 1px rgba(255,255,255,.4),0 0 22px rgba(255,255,255,.28);animation:labGlow 2.6s ease-in-out infinite;transition:transform .2s,background .2s}
+.lab-btn:hover{background:#e6e6e6;transform:translateY(-1px)}
+.lab-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@keyframes labGlow{50%{box-shadow:0 0 0 1px rgba(255,255,255,.6),0 0 34px rgba(255,255,255,.45)}}
+/* ---------- Page Plugin Lab : sans barre laterale ---------- */
+html.lab .sidebar,html.lab .topbar,html.lab .scrim,html.lab .lab-btn{display:none}
+html.lab .shell{margin-left:0;padding-top:0}
+.lab-top{display:flex;align-items:center;padding-top:22px}
+.lab-back{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px;border:1px solid var(--line2);border-radius:8px;background:#111;color:#d6d6d6;font:600 12px var(--mono);letter-spacing:.06em;transition:color .15s,border-color .15s,background .15s}
+.lab-back:hover{color:#fff;border-color:#555;background:#161616}
+.lab-back svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#view-lab .page{padding-top:40px}
+.plug-card{display:flex;flex-direction:column;gap:18px;padding:24px}
+.plug-head{display:flex;align-items:center;gap:16px}
+.plug-logo{width:56px;height:56px;flex:none;border-radius:12px;background:#0a0a0a;border:1px solid var(--line2);display:grid;place-items:center;overflow:hidden}
+.plug-logo img{width:100%;height:100%;object-fit:contain}
+.plug-logo .tfb{font:700 13px var(--mono);color:#d8d8d8}
+.plug-logo:not(.nologo) .tfb{display:none}
+.plug-card .label{margin-bottom:4px}
+.plug-card h4{font-size:1.15rem;font-weight:500;line-height:1.25}
+.plug-card .cbtn{width:100%;min-width:0;margin-top:auto}
+.plug-card .cbtn svg{width:15px;height:15px}
+@media(max-width:860px){.lab-btn{top:9px;right:12px;height:38px;padding:0 14px;font-size:11px;letter-spacing:.1em}}
+@media(max-width:400px){.lab-btn{padding:0 10px;letter-spacing:.04em}}
+
 /* ---------- Chargement : page noire, le logo L se remplit de bas en haut ---------- */
 html.loading{overflow:hidden}
 #loader{position:fixed;inset:0;z-index:9999;background:#000;display:grid;place-items:center;transition:opacity .55s ease,visibility .55s}
@@ -419,6 +445,7 @@ html.loading{overflow:hidden}
   <a class="brand" href="#/projects"><img class="brand-logo" src="favicon.png" alt="L" onerror="this.outerHTML='<span class=&quot;brand-fallback&quot;>L</span>'"><span class="brand-name">LNYVFX</span></a>
 </header>
 <div class="scrim" id="scrim"></div>
+<a class="lab-btn" href="#/lab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 14h9"/></svg>My Plugin Lab</a>
 
 <div class="shell">
   <main id="content">
@@ -597,6 +624,25 @@ html.loading{overflow:hidden}
               <p class="tool-desc">Advanced post-processing everywhere. I use it to grade the game straight in the replay.</p>
               <a class="cbtn" href="https://reshade.me/" target="_blank" rel="noopener">Get ReShade <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
             </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="view-lab" data-view="lab" hidden>
+      <div class="lab-top"><a class="lab-back" id="labBack" href="#/projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back</a></div>
+      <div class="page">
+        <h2 class="ptitle">My Plugin Lab</h2>
+        <p class="psub">Plugins and tools I make for editors.</p>
+        <div class="sec-head">Plugins</div>
+        <div class="cards">
+          <!-- logo : mets logos/after-effects.png (sinon "Ae" s'affiche a la place) ; fichier : downloads/cbuddy-importer-advanced.zip -->
+          <article class="card plug-card">
+            <div class="plug-head">
+              <span class="plug-logo"><img src="logos/after-effects.png" alt="After Effects" onerror="this.parentNode.classList.add('nologo');this.remove()"><span class="tfb" aria-hidden="true">Ae</span></span>
+              <div><span class="label">After Effects plugin</span><h4>Cbuddy importer advanced</h4></div>
+            </div>
+            <a class="cbtn" href="downloads/cbuddy-importer-advanced.zip" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg>Download</a>
           </article>
         </div>
       </div>
@@ -1231,7 +1277,8 @@ function afterIntro(fn) { introDone ? fn() : introWaiters.push(fn); }
 /* ---------- Routeur (#/projects, #/breakdowns, #/project/ID ...) ---------- */
 const views = {};
 document.querySelectorAll('.view').forEach(v => views[v.dataset.view] = v);
-const TITLES = {projects:'LnyVFX – VFX & 3D Editor for Rocket League', breakdowns:'Breakdowns – LnyVFX', teams:'My teams – LnyVFX', shop:'Shop – LnyVFX', '3d':'3D – LnyVFX', ingame:'In game – LnyVFX'};
+const TITLES = {projects:'LnyVFX – VFX & 3D Editor for Rocket League', breakdowns:'Breakdowns – LnyVFX', teams:'My teams – LnyVFX', shop:'Shop – LnyVFX', '3d':'3D – LnyVFX', ingame:'In game – LnyVFX', lab:'My Plugin Lab – LnyVFX'};
+let lastMain = '#/projects';
 let lastView = null;
 function route(first) {
   const h = location.hash.replace(/^#\/?/, '').split('/');
@@ -1240,6 +1287,9 @@ function route(first) {
   if (name === 'project') { target = document.getElementById('p-' + arg); name = nav = 'projects'; }   // anciens liens "projet" : on défile jusqu'au projet
   if (!views[name]) name = nav = 'projects';
   document.title = TITLES[name];
+  document.documentElement.classList.toggle('lab', name === 'lab');
+  if (name !== 'lab') lastMain = location.hash || '#/projects';
+  else $('#labBack').href = lastMain;   // le bouton retour ramene a la derniere page principale
   Object.entries(views).forEach(([k, v]) => {
     const on = k === name;
     if (v.hidden === on) {

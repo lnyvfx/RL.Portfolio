@@ -407,6 +407,30 @@ html.lab .shell{margin-left:0;padding-top:0}
 .gate-done .bar{height:2px;margin-top:22px;background:var(--line);overflow:hidden;border-radius:2px}
 .gate-done .bar i{display:block;height:100%;background:#fff;width:0}
 .gate-done.go .bar i{width:100%;transition:width var(--wait,4s) linear}
+.lab-cards{display:flex;flex-direction:column;gap:14px}
+.plug-note{font:400 12px var(--mono);color:#6d6d6d;margin-top:10px;text-align:right}
+.plug-act{display:flex;flex-direction:column;align-items:stretch}
+/* RL 3D Assets : video + panneau d'effet a sa taille reelle */
+.rl3d-a{display:grid;grid-template-columns:minmax(0,1fr) 361px;gap:14px;align-items:start}
+.rl3d-a .side-col{display:flex;flex-direction:column;gap:14px;min-width:0}
+.rl3d-b{display:grid;grid-template-columns:minmax(0,1297fr) minmax(0,1513fr);gap:14px;align-items:start}
+.plug-wide figure{display:flex;flex-direction:column;gap:10px;margin:0;min-width:0}
+.plug-wide figure img,.plug-wide figure video{width:100%;height:auto;display:block;border-radius:10px;box-shadow:0 0 0 1px var(--line);background:#000}
+.plug-wide figure video{aspect-ratio:16/9;object-fit:cover}
+.plug-wide figcaption{font:400 12px var(--mono);color:#6d6d6d}
+.rl3d-panel img{width:361px;max-width:100%}
+.mini-feats{display:grid;grid-template-columns:1fr 1fr;gap:10px;list-style:none}
+.mini-feats li{padding:14px 16px;border:1px solid var(--line2);border-radius:8px;background:#0c0c0c}
+.mini-feats b{display:block;font-weight:500;font-size:.92rem;color:#f0f0f0;margin-bottom:3px}
+.mini-feats span{font:400 12px/1.7 var(--mono);color:var(--muted)}
+/* Agrandir une capture au clic */
+img.zoom{cursor:zoom-in}
+.lightbox{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:clamp(12px,3vw,40px);background:rgba(0,0,0,.88);cursor:zoom-out;opacity:0;transition:opacity .2s}
+.lightbox.show{opacity:1}
+.lightbox img{max-width:100%;max-height:100%;width:auto;height:auto;border-radius:8px;box-shadow:0 0 0 1px #333}
+.gate-info{font:400 12px/1.7 var(--mono);color:#bdbdbd;margin:-10px 0 22px;padding:10px 12px;border:1px solid var(--line2);border-radius:8px;background:#0c0c0c}
+@media(max-width:1000px){.rl3d-a{grid-template-columns:minmax(0,1fr)}.rl3d-panel{order:-1}.rl3d-b{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.mini-feats{grid-template-columns:1fr}}
 @media(max-width:860px){.lab-btn{top:9px;right:12px;height:38px;padding:0 14px;font-size:11px;letter-spacing:.1em}}
 @media(max-width:400px){.lab-btn{padding:0 10px;letter-spacing:.04em}}
 
@@ -673,7 +697,7 @@ html.loading{overflow:hidden}
         <h2 class="ptitle">My Plugin Lab</h2>
         <p class="psub">Plugins and tools I make for editors.</p>
         <div class="sec-head">Plugins</div>
-        <div class="cards">
+        <div class="lab-cards">
           <!-- logo : logos/after-effects.png (sinon "Ae") ; fichier : voir PLUGINS dans le script ; captures : lab/cbuddy-panel.png et lab/cbuddy-comp.png -->
           <article class="card plug-card plug-wide">
             <div class="plug-top">
@@ -687,14 +711,59 @@ html.loading{overflow:hidden}
               <a class="cbtn" href="#/lab/download/cbuddy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg>Download</a>
             </div>
             <div class="plug-shots">
-              <figure><img src="lab/cbuddy-panel.png" alt="Cbuddy importer advanced effect panel in After Effects" loading="lazy"><figcaption>The effect panel: file info, what to create, settings.</figcaption></figure>
-              <figure><img src="lab/cbuddy-comp.png" alt="Rocket League replay rebuilt in an After Effects 3D comp with camera, cars and arena grids" loading="lazy"><figcaption>The result: the camera and every object of the replay in a 3D comp.</figcaption></figure>
+              <figure><img class="zoom" src="lab/cbuddy-panel.png" alt="Cbuddy importer advanced effect panel in After Effects" loading="lazy"><figcaption>The effect panel: file info, what to create, settings.</figcaption></figure>
+              <figure><img class="zoom" src="lab/cbuddy-comp.png" alt="Rocket League replay rebuilt in an After Effects 3D comp with camera, cars and arena grids" loading="lazy"><figcaption>The result: the camera and every object of the replay in a 3D comp.</figcaption></figure>
             </div>
             <ul class="plug-feats">
               <li><b>Read the recording</b><span>Shows the camera, frame count, fps, replay, date and cars found in the file, with a warning for missing camera positions.</span></li>
               <li><b>Choose what to create</b><span>Camera, ball, cars, boost markers, arena grids and goal labels, each one on or off.</span></li>
               <li><b>Sync and clean up</b><span>Euler filter, skip empty camera frames, link your video layer with Trim &amp; Connect, and delete the import in one click.</span></li>
             </ul>
+          </article>
+
+          <!-- RL 3D Assets : installeur = downloads/RLAssets_Setup.exe (voir PLUGINS) ; medias dans lab/ -->
+          <article class="card plug-card plug-wide" id="rl3d">
+            <div class="plug-top">
+              <div>
+                <div class="plug-head">
+                  <span class="plug-logo"><img src="logos/after-effects.png" alt="After Effects" onerror="this.parentNode.classList.add('nologo');this.remove()"><span class="tfb" aria-hidden="true">Ae</span></span>
+                  <div><span class="label">After Effects plugin</span><h4>RL 3D Assets</h4></div>
+                </div>
+                <p class="plug-desc">A library of Rocket League assets right inside After Effects. Pick a goal explosion or a 3D object, drop it in your comp and it follows your 3D camera. The goal explosions are rebuilt from the values of the game files, so they look like the real thing.</p>
+              </div>
+              <div class="plug-act">
+                <a class="cbtn" href="#/lab/download/rl3d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg>Download</a>
+                <p class="plug-note">Windows installer &middot; plugin + assets</p>
+              </div>
+            </div>
+            <div class="rl3d-a">
+              <div class="side-col">
+                <figure>
+                  <video src="lab/rl3d-orbit.mp4" poster="lab/rl3d-orbit.jpg" muted loop playsinline preload="metadata" data-autoplay aria-label="Orbit around the Classic goal explosion asset"></video>
+                  <figcaption>Orbit around the Classic goal explosion, rendered in After Effects.</figcaption>
+                </figure>
+                <ul class="mini-feats">
+                  <li><b>Goal explosions</b><span>Classic and Fireworks, with rays, bursts, sparks and smoke.</span></li>
+                  <li><b>3D objects</b><span>Octane, Dominus, Fennec and the ball.</span></li>
+                  <li><b>Full 3D</b><span>Position, rotation and scale in meters, seen by your comp camera.</span></li>
+                  <li><b>Your look</b><span>Game colors or your own, glow, saturation, smoke and a freeze frame.</span></li>
+                </ul>
+              </div>
+              <figure class="rl3d-panel">
+                <img class="zoom" src="lab/rl3d-panel.png" alt="RL 3D Assets effect controls in After Effects" loading="lazy">
+                <figcaption>All the settings in one effect.</figcaption>
+              </figure>
+            </div>
+            <div class="rl3d-b">
+              <figure>
+                <img class="zoom" src="lab/rl3d-preset-manager.png" alt="RL 3D Assets Preset Manager with goal explosions, cars and ball" loading="lazy">
+                <figcaption>The Preset Manager: browse every asset with a live preview.</figcaption>
+              </figure>
+              <figure>
+                <img class="zoom" src="lab/rl3d-comp.png" alt="Fireworks goal explosion applied in an After Effects 3D comp" loading="lazy">
+                <figcaption>The Fireworks explosion in a comp with a 3D camera.</figcaption>
+              </figure>
+            </div>
           </article>
         </div>
       </div>
@@ -709,6 +778,7 @@ html.loading{overflow:hidden}
             <div><span class="label" id="gateKind">Plugin</span><h1 id="gateName">Plugin</h1></div>
           </div>
           <p class="gate-intro">Enter your email to download the plugin.</p>
+          <p class="gate-info" id="gateInfo" hidden></p>
           <form id="gate" novalidate>
             <label class="gate-field">Email<input type="email" id="gateEmail" name="email" autocomplete="email" placeholder="you@example.com" required></label>
             <label class="hp" aria-hidden="true">Website<input type="text" id="gateHp" tabindex="-1" autocomplete="off"></label>
@@ -1353,15 +1423,30 @@ function afterIntro(fn) { introDone ? fn() : introWaiters.push(fn); }
   requestAnimationFrame(tick);
 })();
 
+/* ---------- Plugin Lab : agrandir les captures + video en boucle ---------- */
+document.addEventListener('click', e => {
+  const im = e.target.closest('img.zoom'); if (!im) return;
+  const lb = document.createElement('div'); lb.className = 'lightbox'; lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-label', im.alt);
+  lb.innerHTML = '<img alt="">'; lb.firstChild.src = im.currentSrc || im.src; lb.firstChild.alt = im.alt;
+  const close = () => { lb.classList.remove('show'); setTimeout(() => lb.remove(), 200); removeEventListener('keydown', key); };
+  const key = ev => { if (ev.key === 'Escape') close(); };
+  lb.addEventListener('click', close); addEventListener('keydown', key); addEventListener('hashchange', close, {once: true});
+  document.body.appendChild(lb); requestAnimationFrame(() => lb.classList.add('show'));
+});
+document.querySelectorAll('video[data-autoplay]').forEach(v => { v.muted = true; autoPlayWhenVisible(v.parentNode, [v]); });
+
 /* ---------- Plugin Lab : page de telechargement avec email ---------- */
 // Colle ici l'URL de ton application Web Google Apps Script (voir plugin-lab-apps-script.gs).
 // Tant qu'elle est vide, le telechargement marche mais aucun email n'est enregistre.
-const LAB_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwCXm475cxeqwJlFjBLqezgh-3KAg_LGLiCW9ZKrD9a5b82zedqEWgtpVvJoVxSOd89bA/exec';
+const LAB_ENDPOINT = '';
 const LAB_WAIT = 4000;   // duree du message "merci" avant le retour aux plugins (ms)
 // Pour ajouter un plugin : ajoute une ligne ici, puis un bouton qui pointe vers #/lab/download/<cle>.
 const PLUGINS = {
   cbuddy: {name: 'Cbuddy importer advanced', kind: 'After Effects plugin', logo: 'logos/after-effects.png', fallback: 'Ae',
-           file: 'downloads/cbuddy-importer-advanced.zip'}
+           file: 'downloads/cbuddy-importer-advanced.zip'},
+  rl3d:   {name: 'RL 3D Assets', kind: 'After Effects plugin', logo: 'logos/after-effects.png', fallback: 'Ae',
+           file: 'downloads/RLAssets_Setup.exe',
+           info: 'Windows installer (.exe, 16 MB). It installs the plugin and all the assets.'}
 };
 let gateKey = null, gateTimer = 0;
 function openDownload(key) {
@@ -1370,6 +1455,7 @@ function openDownload(key) {
   gateKey = key; clearTimeout(gateTimer);
   $('#gateName').textContent = pl.name;
   $('#gateKind').textContent = pl.kind;
+  $('#gateInfo').textContent = pl.info || ''; $('#gateInfo').hidden = !pl.info;
   const lg = $('#gateLogo'); lg.className = 'plug-logo'; lg.innerHTML = '';
   if (pl.logo) {
     const im = document.createElement('img'); im.src = pl.logo; im.alt = pl.kind;

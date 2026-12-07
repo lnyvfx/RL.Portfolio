@@ -431,6 +431,10 @@ img.zoom{cursor:zoom-in}
 .gate-info{font:400 12px/1.7 var(--mono);color:#bdbdbd;margin:-10px 0 22px;padding:10px 12px;border:1px solid var(--line2);border-radius:8px;background:#0c0c0c}
 @media(max-width:1000px){.rl3d-a{grid-template-columns:minmax(0,1fr)}.rl3d-panel{order:-1}.rl3d-b{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){.mini-feats{grid-template-columns:1fr}}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.badge{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:5px;font:700 10.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.badge.free{background:#fff;color:#050505}
+.badge.beta{border:1px dashed #8a8a8a;color:#d6d6d6;background:repeating-linear-gradient(-45deg,transparent 0 6px,rgba(255,255,255,.05) 6px 12px)}
 @media(max-width:860px){.lab-btn{top:9px;right:12px;height:38px;padding:0 14px;font-size:11px;letter-spacing:.1em}}
 @media(max-width:400px){.lab-btn{padding:0 10px;letter-spacing:.04em}}
 
@@ -704,7 +708,7 @@ html.loading{overflow:hidden}
               <div>
                 <div class="plug-head">
                   <span class="plug-logo"><img src="logos/after-effects.png" alt="After Effects" onerror="this.parentNode.classList.add('nologo');this.remove()"><span class="tfb" aria-hidden="true">Ae</span></span>
-                  <div><span class="label">After Effects plugin</span><h4>Cbuddy importer advanced</h4></div>
+                  <div><span class="label">After Effects plugin</span><h4>Cbuddy importer advanced</h4><div class="badges"><span class="badge free">Free</span></div></div>
                 </div>
                 <p class="plug-desc">Import your Cinematic Buddy recordings straight into After Effects. Load the exported .txt file and the plugin rebuilds the replay in a 3D comp: camera, ball, cars, boost and the arena, all ready for tracking and VFX.</p>
               </div>
@@ -727,7 +731,7 @@ html.loading{overflow:hidden}
               <div>
                 <div class="plug-head">
                   <span class="plug-logo"><img src="logos/after-effects.png" alt="After Effects" onerror="this.parentNode.classList.add('nologo');this.remove()"><span class="tfb" aria-hidden="true">Ae</span></span>
-                  <div><span class="label">After Effects plugin</span><h4>RL 3D Assets</h4></div>
+                  <div><span class="label">After Effects plugin</span><h4>RL 3D Assets</h4><div class="badges"><span class="badge free">Free</span><span class="badge beta">Beta version</span></div></div>
                 </div>
                 <p class="plug-desc">A library of Rocket League assets right inside After Effects. Pick a goal explosion or a 3D object, drop it in your comp and it follows your 3D camera. The goal explosions are rebuilt from the values of the game files, so they look like the real thing.</p>
               </div>
@@ -775,7 +779,7 @@ html.loading{overflow:hidden}
         <div id="gateForm">
           <div class="plug-head">
             <span class="plug-logo" id="gateLogo"></span>
-            <div><span class="label" id="gateKind">Plugin</span><h1 id="gateName">Plugin</h1></div>
+            <div><span class="label" id="gateKind">Plugin</span><h1 id="gateName">Plugin</h1><div class="badges" id="gateBadges"></div></div>
           </div>
           <p class="gate-intro">Enter your email to download the plugin.</p>
           <p class="gate-info" id="gateInfo" hidden></p>
@@ -1443,9 +1447,9 @@ const LAB_WAIT = 4000;   // duree du message "merci" avant le retour aux plugins
 // Pour ajouter un plugin : ajoute une ligne ici, puis un bouton qui pointe vers #/lab/download/<cle>.
 const PLUGINS = {
   cbuddy: {name: 'Cbuddy importer advanced', kind: 'After Effects plugin', logo: 'logos/after-effects.png', fallback: 'Ae',
-           file: 'downloads/cbuddy-importer-advanced.zip'},
+           file: 'downloads/cbuddy-importer-advanced.zip', badges: ['free']},
   rl3d:   {name: 'RL 3D Assets', kind: 'After Effects plugin', logo: 'logos/after-effects.png', fallback: 'Ae',
-           file: 'downloads/RLAssets_Setup.exe',
+           file: 'downloads/RLAssets_Setup.exe', badges: ['free', 'beta'],
            info: 'Windows installer (.exe, 16 MB). It installs the plugin and all the assets.'}
 };
 let gateKey = null, gateTimer = 0;
@@ -1455,6 +1459,7 @@ function openDownload(key) {
   gateKey = key; clearTimeout(gateTimer);
   $('#gateName').textContent = pl.name;
   $('#gateKind').textContent = pl.kind;
+  $('#gateBadges').innerHTML = (pl.badges || []).map(b => b === 'beta' ? '<span class="badge beta">Beta version</span>' : '<span class="badge free">Free</span>').join('');
   $('#gateInfo').textContent = pl.info || ''; $('#gateInfo').hidden = !pl.info;
   const lg = $('#gateLogo'); lg.className = 'plug-logo'; lg.innerHTML = '';
   if (pl.logo) {
